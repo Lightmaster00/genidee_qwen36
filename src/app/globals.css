@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary-50: #f0f4ff;
+    --color-primary-500: #6175f9;
+    --color-primary-600: #4c57e9;
+    --color-primary-700: #4145d1;
+    --color-primary-900: #1e2357;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-2.5 bg-primary-600 text-white rounded-lg font-medium
+           hover:bg-primary-700 active:bg-primary-900
+           transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-white text-gray-700 border border-gray-300 rounded-lg font-medium
+           hover:bg-gray-50 active:bg-gray-100
+           transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg
+           focus:border-primary-500 focus:ring-2 focus:ring-primary-200
+           transition-colors duration-150 bg-white text-gray-900;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .status-validated {
+    @apply status-badge bg-emerald-100 text-emerald-700;
+  }
+
+  .status-ai {
+    @apply status-badge bg-indigo-100 text-indigo-700;
+  }
+
+  .status-pending {
+    @apply status-badge bg-amber-100 text-amber-700;
+  }
+
+  .maturity-bar {
+    @apply h-3 rounded-full bg-gray-200 overflow-hidden;
+  }
+
+  .maturity-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+}
