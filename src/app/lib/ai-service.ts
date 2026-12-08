@@ -1,9 +1,12 @@
 import OpenAI from 'openai';
 import { Project, ProjectSection, ProjectType, CORE_SECTIONS, MODULE_SECTIONS, StatusTag } from '@/types';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+// Created on first use: a missing key must not break the build or the routes that do not call the AI.
+let client: OpenAI | null = null;
+function openaiClient(): OpenAI {
+  client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  return client;
+}
 
 const MODEL = process.env.OPENAI_MODEL || 'gpt-4o';
 
@@ -68,7 +71,7 @@ export async function detectDomain(initialIdea: string): Promise<{
   reasoning: string;
   suggested_modules: string[];
 }> {
-  const response = await openai.chat.completions.create({
+  const response = await openaiClient().chat.completions.create({
     model: MODEL,
     messages: [
       { role: 'system', content: DOMAIN_DETECTION_PROMPT + initialIdea },
@@ -123,7 +126,7 @@ Sections en attente d'arbitrage:
 ${pendingSections || '(aucune)'}
 `;
 
-  const response = await openai.chat.completions.create({
+  const response = await openaiClient().chat.completions.create({
     model: MODEL,
     messages: [
       { role: 'system', content: QUESTIONING_SYSTEM_PROMPT },
@@ -170,7 +173,7 @@ Contenu actuel du projet:
 ${allContent || '(projet vide — génération à partir de l\'idée initiale)'}
 `;
 
-  const response = await openai.chat.completions.create({
+  const response = await openaiClient().chat.completions.create({
     model: MODEL,
     messages: [
       { role: 'system', content: SPEC_GENERATION_SYSTEM_PROMPT },
@@ -213,7 +216,7 @@ Contexte des autres sections:
 ${otherSections || '(pas de contexte)'}
 `;
 
-  const response = await openai.chat.completions.create({
+  const response = await openaiClient().chat.completions.create({
     model: MODEL,
     messages: [
       { role: 'system', content: SPEC_GENERATION_SYSTEM_PROMPT },

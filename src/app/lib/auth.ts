@@ -1,6 +1,10 @@
+import { randomBytes } from 'crypto';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'genidee-mvp-secret-change-me';
+// A fixed fallback secret would let anyone sign a valid token. Without JWT_SECRET, a random one
+// is drawn per process: sessions then end when the server restarts.
+const JWT_SECRET = process.env.JWT_SECRET || randomBytes(32).toString('hex');
+if (!process.env.JWT_SECRET) console.warn('JWT_SECRET is not set: sessions will not survive a restart.');
 const TOKEN_EXPIRY = '7d';
 
 export interface JwtPayload {

@@ -92,11 +92,6 @@ const getUserByEmail = (email: string) => {
   return db.prepare('SELECT * FROM users WHERE email = ?').get(email) as any;
 };
 
-const getUserById = (id: string) => {
-  const db = getDb();
-  return db.prepare('SELECT id, email, name, is_premium, created_at FROM users WHERE id = ?').get(id) as any;
-};
-
 const createProject = (id: string, userId: string, type: string, title: string, initialIdea: string) => {
   const db = getDb();
   return db.prepare('INSERT INTO projects (id, user_id, type, title, initial_idea, status) VALUES (?, ?, ?, ?, ?, \'draft\')').run(id, userId, type, title, initialIdea);
@@ -172,7 +167,6 @@ export {
   getDb,
   createUser,
   getUserByEmail,
-  getUserById,
   createProject,
   getProjectById,
   getProjectByToken,
